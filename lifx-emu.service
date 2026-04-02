@@ -1,0 +1,37 @@
+[Unit]
+Description=LIFX Emulator with Tuya Integration
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=[YOUR INSTALL LOCATION]
+# Use the virtual environment Python
+ExecStart=[YOUR INSTALL LOCATION]/.venv/bin/python [YOUR INSTALL LOCATION]/emulator.py
+
+
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=1
+
+# Environment variables (optional - customize as needed)
+Environment="DEVICE_LABEL=Socket"
+Environment="TUYA_DEVICE_ID=..."
+Environment="TUYA_DEVICE_ADDRESS=192.168.0.175"
+Environment="TUYA_DEVICE_KEY=..."
+Environment="TUYA_DEVICE_VERSION=3.5"
+Environment="LIFX_SERIAL=d073d5000001"
+Environment="LIFX_SERVER_HOST=0.0.0.0"
+Environment="LIFX_SERVER_PORT=56700"
+
+# Security hardening (optional but recommended)
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=lifx-emu
+
+[Install]
+WantedBy=multi-user.target
